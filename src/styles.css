@@ -40,16 +40,23 @@ img { max-width: 100%; display: block; }
 #horarios { background: var(--escuro); color: var(--branco); }
 .carregando { text-align: center; }
 
-.lista { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
-.servico { border-top: 3px solid var(--turquesa); padding-top: 1.2rem; }
+.lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+.servico { position: relative; min-width: 0; border-top: 3px solid var(--turquesa); padding-top: 1.2rem; }
+.servico-coluna h3 { min-height: 3rem; padding-right: 6rem; display: flex; align-items: center; }
+.servico-coluna-logo { position: absolute; top: 1rem; right: 0; width: 5.5rem; height: 3rem; object-fit: cover; object-position: center; border: 1px solid #e7f3f8; border-radius: 8px; background: var(--branco); }
 .servico p { margin: .7rem 0 1rem; }
 .servico a { font-weight: 700; }
 
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
 .card { background: var(--branco); border-radius: 6px; overflow: hidden; }
 .card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; }
 .card figcaption { padding: 1.2rem; display: flex; flex-direction: column; }
 .card strong { color: var(--turquesa); margin-top: .3rem; }
+
+@media (max-width: 960px) {
+  .lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 .contato { display: grid; grid-template-columns: .8fr 1.2fr; gap: 2.5rem; align-items: start; }
 .contato-info { background: var(--claro); border-left: 4px solid var(--turquesa); padding: 2rem; border-radius: 6px; }
